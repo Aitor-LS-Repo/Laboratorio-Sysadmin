@@ -58,6 +58,7 @@ Todo el enrutamiento y el filtrado entre zonas lo hace pfSense con política de 
 | Seguridad | LAPS, BitLocker + TPM, CA interna | [05-laps-bitlocker](docs/05-laps-bitlocker.md) |
 | Contenedores | Docker, Portainer, Uptime Kuma | [06-docker-portainer](docs/06-docker-portainer.md) |
 | Proxy inverso | Nginx Proxy Manager, certificados internos y HTTPS | [07-proxy-inverso-certificados.md](docs/07-proxy-inverso-certificados.md) |
+| Gestor contraseñas | VaultWarden, Gestor de contraseñas | [09-VaultWarden.md](docs/09-VaultWarden.md) |
 
 ## Incidencias resueltas
 
@@ -69,6 +70,7 @@ Registro de problemas reales con su diagnóstico y solución: [incidencias](docs
 - [x] Dominio, LAPS, BitLocker y permisos
 - [x] Docker, Portainer y monitorización con alertas
 - [x] Reverse proxy con certificados de la CA interna
+- [x] Gestor contraseñas VaultWarden
 - [ ] Backups automáticos con restauración comprobada
 - [ ] WSUS y MDT
 - [ ] Automatización con Ansible
