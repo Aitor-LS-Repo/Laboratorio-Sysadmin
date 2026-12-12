@@ -1,6 +1,6 @@
 # Sincronización de Active Directory con Microsoft Entra ID
 
-Estado: `operativo` | Revisión: `pendiente de fechar`
+Estado: `operativo` | Revisión: `12/12/2026`
 
 ## Objetivo
 
