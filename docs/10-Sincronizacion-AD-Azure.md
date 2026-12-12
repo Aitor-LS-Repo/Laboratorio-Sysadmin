@@ -75,7 +75,7 @@ Se configura MFA y se prueba. Cada vez que un usuario entra, exige la autenticac
 | Grupos de AD visibles en Entra ID  ![grupos_ad_connect](../img/ad-connect/03.png)| Correcto |
 | Inicio de sesión con contraseña del dominio | Correcto |
 | Solicitud de MFA ![ad_connect](../img/ad-connect/04.png)| Correcto |
-| Uso posterior de una identidad sincronizada en Grafana | Correcto |
+| Inicio de sesión con usuario ![ad_connect](../img/ad-connect/05.png)| Correcto |
 
 ## Pruebas adicionales 
 
