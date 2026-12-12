@@ -88,10 +88,9 @@ Los endpoints OAuth utilizados por Grafana corresponden al tenant registrado:
 El registro de aplicación permite preparar roles, pero el inicio de sesión correcto no demuestra por sí solo la asignación de permisos administrativos.
 
 La asignación definitiva del rol `Admin` al usuario `IT` y las pruebas de denegación de acceso quedan pendientes de validación.
+## Muestras de la configuración.
+### Configuración general de la aplicación.
+![App Entra](../img/app-entra/01.png)
+### Clave secreta.
+![App Entra](../img/app-entra/02.png)
 
-## Evidencias para GitHub
-
-- Información general del registro, ocultando identificadores que no se deseen publicar.
-- Plataforma Web y URI de redirección.
-- Existencia del secreto, sin mostrar su valor.
-- Inicio de sesión correcto en la aplicación.
