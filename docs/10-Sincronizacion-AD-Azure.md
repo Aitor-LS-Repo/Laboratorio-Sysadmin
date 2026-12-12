@@ -59,6 +59,7 @@ Se crea un tenant de Microsoft Entra ID y se configura la sincronización desde 
 Durante el despliegue, se utiliza un asistente para crear una cuenta administrada de servicio (gMSA) y se trabajó en el apartado de sincronización en la nube. Debe comprobarse en el portal la configuración activa antes de dar por confirmado el producto exacto.
 
 Cloud Sync utiliza un agente local y un servicio de aprovisionamiento administrado desde la nube; no es lo mismo que Entra Connect Sync con el servicio `ADSync`.
+![ad_connect](../img/ad-connect/01.png)
 
 ### Contraseñas y MFA
 
@@ -70,10 +71,10 @@ Se configura MFA y se prueba. Cada vez que un usuario entra, exige la autenticac
 
 | Prueba | Resultado observado |
 |---|---|
-| Usuarios de AD visibles en Entra ID | Correcto |
-| Grupos de AD visibles en Entra ID | Correcto |
+| Usuarios de AD visibles en Entra ID ![usuarios-connect](../img/ad-connect/02.png)| Correcto |
+| Grupos de AD visibles en Entra ID  ![grupos_ad_connect](../img/ad-connect/03.png)| Correcto |
 | Inicio de sesión con contraseña del dominio | Correcto |
-| Solicitud de MFA | Observada |
+| Solicitud de MFA ![ad_connect](../img/ad-connect/04.png)| Correcto |
 | Uso posterior de una identidad sincronizada en Grafana | Correcto |
 
 ## Pruebas adicionales 
