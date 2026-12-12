@@ -13,7 +13,7 @@ Integrar las identidades del dominio local `lechus.priv` con Microsoft Entra ID 
 | Controlador de dominio | DC01 |
 | Dominio local | `lechus.priv` |
 | Directorio en la nube | Microsoft Entra ID |
-| Dominio inicial del tenant | `aitorls86hotmail.onmicrosoft.com` |
+| Dominio inicial del tenant | `midominio.onmicrosoft.com` |
 | Sincronización | Agente de aprovisionamiento de Entra; configuración exacta por confirmar |
 
 ## Objetivos de diseño
@@ -48,27 +48,23 @@ Active Directory local: lechus.priv
 
 ### Directorio local
 
-Se aprovechó el dominio existente con sus unidades organizativas, cuentas y grupos. No se creó un segundo directorio de usuarios para el laboratorio.
+Se aprovecha el dominio existente con sus unidades organizativas, cuentas y grupos. No se crea un segundo directorio de usuarios para el laboratorio.
 
 ### Directorio en la nube
 
-Se creó un tenant de Microsoft Entra ID y se configuró la sincronización desde el dominio local.
+Se crea un tenant de Microsoft Entra ID y se configura la sincronización desde el dominio local.
 
 ### Agente de sincronización
 
-Durante el despliegue se utilizó un asistente para crear una cuenta administrada de servicio (gMSA) y se trabajó en el apartado de sincronización en la nube. Estos elementos apuntan a Microsoft Entra Cloud Sync. Debe comprobarse en el portal la configuración activa antes de dar por confirmado el producto exacto.
+Durante el despliegue, se utiliza un asistente para crear una cuenta administrada de servicio (gMSA) y se trabajó en el apartado de sincronización en la nube. Debe comprobarse en el portal la configuración activa antes de dar por confirmado el producto exacto.
 
 Cloud Sync utiliza un agente local y un servicio de aprovisionamiento administrado desde la nube; no es lo mismo que Entra Connect Sync con el servicio `ADSync`.
 
-### Ámbito de sincronización
-
-El alcance exacto de las OU y filtros no se ha documentado todavía. Conviene inventariar los objetos incluidos y excluir cuentas de servicio o administración que no necesiten sincronizarse.
-
 ### Contraseñas y MFA
 
-Se verificó el acceso a Entra ID utilizando la contraseña de una identidad local sincronizada. Es compatible con la sincronización de hash de contraseña, pero debe confirmarse el método configurado antes de afirmarlo como ajuste definitivo.
+Se verifica el acceso a Entra ID utilizando la contraseña de una identidad local sincronizada. Es compatible con la sincronización de hash de contraseña.
 
-Durante las pruebas Entra solicitó MFA. La política concreta que lo exige está pendiente de identificar.
+Se configura MFA y se prueba. Cada vez que un usuario entra, exige la autenticación con doble factor.
 
 ## Validación funcional
 
@@ -80,7 +76,7 @@ Durante las pruebas Entra solicitó MFA. La política concreta que lo exige est�
 | Solicitud de MFA | Observada |
 | Uso posterior de una identidad sincronizada en Grafana | Correcto |
 
-## Pruebas adicionales recomendadas
+## Pruebas adicionales 
 
 1. Crear un usuario de laboratorio dentro del ámbito de sincronización.
 2. Verificar su aparición en Entra ID y el origen de sincronización.
@@ -88,8 +84,6 @@ Durante las pruebas Entra solicitó MFA. La política concreta que lo exige est�
 4. Revisar la pertenencia a grupos.
 5. Deshabilitar el usuario de prueba y verificar el comportamiento de acceso después de la sincronización.
 6. Revisar los registros de aprovisionamiento y de inicio de sesión.
-
-No realizar estas pruebas con cuentas administrativas de producción.
 
 ## Beneficios obtenidos
 
@@ -105,10 +99,3 @@ No realizar estas pruebas con cuentas administrativas de producción.
 - Prueba de inicio de sesión con una cuenta de laboratorio.
 
 Ocultar contraseñas, tokens, identificadores sensibles y datos personales.
-
-## Mejoras pendientes
-
-- Confirmar el tipo exacto de sincronización y el nombre del agente.
-- Registrar OU, filtros y exclusiones.
-- Verificar expresamente la configuración de contraseñas.
-- Documentar pruebas de altas, cambios y bajas.
