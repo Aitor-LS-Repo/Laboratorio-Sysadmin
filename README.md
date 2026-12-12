@@ -61,7 +61,7 @@ Todo el enrutamiento y el filtrado entre zonas lo hace pfSense con política de 
 | Gestor contraseñas | VaultWarden, Gestor de contraseñas | [09-VaultWarden.md](docs/09-VaultWarden.md) |
 | Sincronizar con Azure | Sincronizar AD con Azure | [10-Sincronizacion-AD-Azure.md](docs/10-Sincronizacion-AD-Azure.md) |
 | Registrar Grafana | Registrar la aplicacion Grafana en Entra ID | [11-Crear-grafana-entra-id.md](docs/11-Crear-grafana-entra-id.md) |
-| Instalar y configurar Grafana | Instalar y configurar OAuth grafana | [12-Instalar-configurar-grafana.md](12-Instalar-configurar-grafana.md) |
+| Instalar y configurar Grafana | Instalar y configurar OAuth grafana | [12-Instalar-configurar-grafana.md](docs/12-Instalar-configurar-grafana.md) |
 | Configurar paneles | Conifgurar datos en Grafana | [13-obtener-datos-grafana.md](docs/13-obtener-datos-grafana.md) |
 
 ## Incidencias resueltas
