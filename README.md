@@ -75,10 +75,11 @@ Registro de problemas reales con su diagnóstico y solución: [incidencias](docs
 - [x] Docker, Portainer y monitorización con alertas
 - [x] Reverse proxy con certificados de la CA interna
 - [x] Gestor contraseñas VaultWarden
+- [x] Sincronización con Entra ID
 - [ ] Backups automáticos con restauración comprobada
 - [ ] WSUS y MDT
 - [ ] Automatización con Ansible
-- [ ] Sincronización con Entra ID
+
 
 ## Aviso
 
