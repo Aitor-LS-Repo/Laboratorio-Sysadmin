@@ -154,4 +154,4 @@ Las consultas de CPU y disco se proponen para el dashboard; todavía no se han v
 
 ![Grafana](../img/grafana/01.png)
 ![Grafana](../img/grafana/03.png)
-![Grafana](../img/grafana/03.png)
+![Grafana](../img/grafana/04.png)
