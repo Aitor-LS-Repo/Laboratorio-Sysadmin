@@ -78,6 +78,8 @@ http://prometheus:9090
 
 La conexión manual a la red debe incorporarse al Compose de Grafana para que sea persistente después de las actualizaciones.
 
+![Grafana](../img/grafana/05.png)
+
 ## Validaciones realizadas
 
 ### Disponibilidad del exportador
@@ -143,10 +145,13 @@ Las consultas de CPU y disco se proponen para el dashboard; todavía no se han v
 - Consultas PromQL de disponibilidad y memoria verificadas.
 - Base para monitorizar otros componentes del laboratorio.
 
-## Evidencias para GitHub
+## Documentación gráfica
 
-- Contenedores de monitorización en Portainer.
-- Redes conectadas a Grafana.
-- Fuente de datos Prometheus.
-- Consulta `up` con resultado `1`.
-- Gráfico real del porcentaje de RAM.
+### Configuración de OAuth
+![Grafana](../img/grafana/02.png)
+
+### Entrar con usuario de Entra
+
+![Grafana](../img/grafana/01.png)
+![Grafana](../img/grafana/03.png)
+![Grafana](../img/grafana/03.png)
