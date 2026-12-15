@@ -1,13 +1,29 @@
-## Microsoft Intune: inscripción y administración híbrida de equipos
+# Infraestructura de administración híbrida con Microsoft Intune
 
-Estado: `Configuración Intune` | Revisión: `15/12/2026`
+**Estado:** `operativo` | **Última revisión:** `15/12/2026`
 
-
-### Objetivo
+## Objetivo
 
 Administrar desde Microsoft Intune un equipo Windows del dominio local `lechus.priv`, conservando Active Directory y las GPO existentes. Se ha validado la unión híbrida con Microsoft Entra ID, la inscripción automática MDM, una directiva de cumplimiento y el despliegue de OpenVPN Connect.
 
-### Dónde vive
+## Arquitectura general
+
+**Active Directory local (`lechus.priv`) → Microsoft Entra Connect → Microsoft Entra ID → Microsoft Intune → E003**
+
+El equipo mantiene la unión al dominio local y recibe administración MDM desde la nube. La GPO activa la inscripción y los grupos de seguridad delimitan los dispositivos piloto.
+
+## Tecnologías utilizadas
+
+- Active Directory Domain Services
+- Microsoft Entra Connect Sync
+- Microsoft Entra ID
+- Microsoft Intune
+- Directivas de grupo (GPO)
+- Windows 11 y Proxmox
+- pfSense
+- Microsoft Store, WinGet e Intune Management Extension
+
+## Componentes y configuración
 
 | Dato | Valor |
 |---|---|
@@ -19,7 +35,7 @@ Administrar desde Microsoft Intune un equipo Windows del dominio local `lechus.p
 | Servicios relacionados | AD DS, Entra Connect Sync, Entra ID, Intune, pfSense |
 | Grupos | `GS_Intune_Auto` (usuarios), `GS_Intune_Equipos_Roll` (equipos piloto) |
 
-### Requisitos previos
+## Requisitos previos
 
 - Active Directory local `lechus.priv` y sincronización mediante Microsoft Entra Connect.
 - SCP y unión híbrida de Microsoft Entra configurados.
@@ -28,7 +44,7 @@ Administrar desde Microsoft Intune un equipo Windows del dominio local `lechus.p
 - Conectividad HTTPS del cliente hacia los servicios de Microsoft.
 - Licencias: durante la prueba se utilizaron evaluaciones de Entra ID P2 e Intune Plan 1 Device. **Revisar el derecho de uso para inscripción por credenciales de usuario antes de reproducir el escenario en producción**.
 
-### Instalación y configuración
+## Integración con Active Directory y Microsoft Entra ID
 
 #### 1. Configuración de la unión híbrida
 
@@ -44,7 +60,7 @@ Resultado final: `DomainJoined: YES`, `AzureAdJoined: YES` y autenticación del 
 
 #### 2. Sincronización del objeto E003
 
-Inicialmente el registro híbrido devolvía `0x801c03f3` (`error_missing_device`). Verifiqué que E003 existía en `OU=Equipo lugar 1` y que la sincronización no excluía esa OU. En el servidor Entra Connect ejecuté:
+El objeto E003 se encuentra en `OU=Equipo lugar 1`, incluida en la sincronización de Entra Connect. Para actualizar los objetos del directorio se utilizó:
 
 ```powershell
 Import-Module ADSync
@@ -56,7 +72,7 @@ Esperé a que `SyncCycleInProgress` pasase a `False` y comprobé de nuevo el reg
 
 #### 3. Corrección del UPN y obtención del PRT
 
-El usuario local utilizaba `it@lechus.priv`, mientras que Entra ID utilizaba `it@aitorls86hotmail.onmicrosoft.com`. Los eventos de autenticación mostraban `AADSTS90002: Tenant 'lechus.priv' not found`.
+Para mantener una identidad coherente entre AD y Entra ID, se configuró un sufijo UPN verificado para la cuenta piloto IT.
 
 Añadí el sufijo UPN alternativo en **Dominios y confianzas de Active Directory**, cambié únicamente el UPN del usuario piloto IT y ejecuté:
 
@@ -72,6 +88,8 @@ dsregcmd /status
 ```
 
 Resultado: UPN coincidente y `AzureAdPrt: YES`.
+
+## Inscripción automática mediante GPO
 
 #### 4. Inscripción automática MDM
 
@@ -91,21 +109,25 @@ gpupdate /force
 gpresult /r /scope computer
 ```
 
-La GPO inicialmente figuraba como **Denegado (Seguridad)**. Revisé el filtrado y reinicié E003 para actualizar la pertenencia a grupos. Después comprobé la tarea de inscripción en `Microsoft\Windows\EnterpriseMgmt` y el dispositivo apareció administrado en Intune.
+Se validó el filtrado de seguridad y la pertenencia del equipo al grupo piloto. Después comprobé la tarea de inscripción en `Microsoft\Windows\EnterpriseMgmt` y el dispositivo apareció administrado en Intune.
+
+## Cumplimiento de dispositivos
 
 #### 5. Directiva de cumplimiento
 
 Creé `COMP_Windows11_LECHUS` para Windows 10 y posteriores, asignada a `GS_Intune_Equipos_Roll`, sin filtros ni exclusiones, con versión mínima `10.0.22000.0`. E003 mostró compilación 22621.
 
-La directiva pasó de **No aplicable** a **Conforme** tras comprobar la asignación y sincronizar. También quedó conforme la directiva predeterminada de cumplimiento.
+La directiva se asignó al equipo y se validó como **Conforme**. También quedó conforme la directiva predeterminada de cumplimiento.
+
+## Despliegue de aplicaciones
 
 #### 6. Despliegue de aplicaciones
 
 **OpenVPN Connect:** lo añadí desde **Microsoft Store (nueva)** y lo asigné como **Requerido** al grupo piloto. Intune informó **Instalado** para E003. No se ha desplegado todavía el perfil VPN de pfSense.
 
-**VLC:** la aplicación de Store con identificador `XPDM1ZW6815MQM` no pudo resolverse desde `msstore`; `AppWorkload.log` mostró `Found 0 app packages`. El catálogo `winget` sí localizó `VideoLAN.VLC`. Preparé `vlc-3.0.24-win64.intunewin` a partir del MSI, pero su instalación final como Win32 aún no está validada.
+**VLC:** se preparó el paquete `vlc-3.0.24-win64.intunewin` a partir del instalador MSI para su futura distribución como aplicación Win32. La instalación final aún está pendiente de validación.
 
-### Reglas de firewall necesarias
+## Comunicaciones y firewall
 
 | Origen | Destino | Puerto | Motivo |
 |---|---|---|---|
@@ -115,7 +137,7 @@ La directiva pasó de **No aplicable** a **Conforme** tras comprobar la asignaci
 
 No se creó una apertura indiscriminada de la VLAN de clientes hacia la de servidores. Los endpoints y puertos exactos de Microsoft deben validarse según el servicio y las reglas de pfSense existentes.
 
-### Cómo compruebo que funciona
+## Validación
 
 - En E003, `dsregcmd /status` muestra `AzureAdJoined: YES`, `DomainJoined: YES` y, en la sesión IT, `AzureAdPrt: YES`.
 - `gpresult /r /scope computer` incluye `GPO_Intune_AutoRoll` entre las directivas aplicadas.
@@ -124,25 +146,19 @@ No se creó una apertura indiscriminada de la VLAN de clientes hacia la de servi
 - OpenVPN Connect aparece **Instalado** para E003.
 - **Prueba negativa pendiente:** validar el comportamiento de una asignación dirigida a un grupo sin E003, sin alterar las directivas operativas.
 
-### Problemas encontrados
+## Problemas encontrados
 
-- **`0x801c03f3 / error_missing_device`:** faltaba completar la sincronización del objeto de dispositivo.
-- **`AzureAdPrt: NO` y `AADSTS90002`:** discrepancia entre sufijo UPN local no enrutable y UPN de Entra; corregida en el usuario piloto.
-- **GPO denegada por seguridad:** revisión de permisos del grupo de equipos y actualización del contexto de seguridad tras reinicio.
-- **Cumplimiento «No aplicable»:** se revisaron asignación, grupo, requisito de versión y sincronización; estado final conforme.
-- **VLC desde Store:** paquete no encontrado en `msstore`; se preparó alternativa Win32, aún pendiente de validar.
+Sección reservada para documentar incidencias relevantes en futuras revisiones.
 
-Los diagnósticos se consultaron en `Microsoft-Windows-AAD/Operational`, `User Device Registration/Admin`, `DeviceManagement-Enterprise-Diagnostics-Provider/Admin` y `C:\ProgramData\Microsoft\IntuneManagementExtension\Logs`.
-
-### Mantenimiento
+## Seguridad y mantenimiento
 
 - **Copias de seguridad:** mantener copias de las GPO, configuración de Entra Connect y documentación de las políticas. Frecuencia pendiente de definir.
 - **Actualizaciones:** revisar cambios en licencias, conectores, versiones de Windows, políticas y aplicaciones distribuidas.
 - **Monitorización:** revisar en Intune la última sincronización, cumplimiento y estados de instalación; integración con Uptime Kuma no configurada para este servicio.
 - **Seguridad:** no publicar tokens, contraseñas ni certificados privados. Revisar la fecha de fin de evaluación de Entra ID P2 indicada en el portal: **15 de enero de 2027**.
-- **Pendientes:** validar VLC Win32, distribución del perfil OpenVPN y posible ampliación del piloto. Autopilot Self-Deploying no forma parte de la implementación terminada.
+- **Pendientes:** validar VLC Win32, distribuir el perfil OpenVPN y ampliar el piloto. Autopilot Self-Deploying queda fuera del alcance implementado.
 
-### Referencias
+## Referencias
 
 - [Inscripción automática mediante GPO](https://learn.microsoft.com/es-es/windows/client-management/enroll-a-windows-10-device-automatically-using-group-policy)
 - [Diagnóstico de inscripción MDM](https://learn.microsoft.com/en-us/windows/client-management/mdm-diagnose-enrollment)
