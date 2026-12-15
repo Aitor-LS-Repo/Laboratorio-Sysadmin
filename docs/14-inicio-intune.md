@@ -1,7 +1,7 @@
 ## Microsoft Intune: inscripción y administración híbrida de equipos
 
-Estado: operativo en laboratorio (E003); ampliación en pruebas  
-Última revisión: 2026-12-15
+Estado: `Configuración Intune` | Revisión: `15/12/2026`
+
 
 ### Objetivo
 
