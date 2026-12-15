@@ -48,9 +48,9 @@ El equipo mantiene la unión al dominio local y recibe administración MDM desde
 
 #### 1. Configuración de la unión híbrida
 
-En Microsoft Entra Connect, utilicé **Configurar opciones de dispositivo → Configurar unión híbrida de Microsoft Entra ID**, seleccioné el bosque `lechus.priv` y configuré el SCP. La autenticación del entorno utiliza sincronización de hash de contraseñas (PHS).
+En Microsoft Entra Connect, se utiliza la **Configurar opciones de dispositivo → Configurar unión híbrida de Microsoft Entra ID**, seleccionar el bosque `lechus.priv` y configurar el SCP. La autenticación del entorno utiliza sincronización de hash de contraseñas (PHS).
 
-En E003 comprobé:
+En E003 se comprueba:
 
 ```cmd
 dsregcmd /status
@@ -68,13 +68,13 @@ Get-ADSyncScheduler
 Start-ADSyncSyncCycle -PolicyType Initial
 ```
 
-Esperé a que `SyncCycleInProgress` pasase a `False` y comprobé de nuevo el registro híbrido.
+Esperar a que `SyncCycleInProgress` pasase a `False` y comprobé de nuevo el registro híbrido.
 
 #### 3. Corrección del UPN y obtención del PRT
 
-Para mantener una identidad coherente entre AD y Entra ID, se configuró un sufijo UPN verificado para la cuenta piloto IT.
+Para mantener una identidad coherente entre AD y Entra ID, se configura un sufijo UPN verificado para la cuenta piloto IT.
 
-Añadí el sufijo UPN alternativo en **Dominios y confianzas de Active Directory**, cambié únicamente el UPN del usuario piloto IT y ejecuté:
+Se añade el sufijo UPN alternativo en **Dominios y confianzas de Active Directory**, cambiar únicamente el UPN del usuario piloto IT y ejecuté:
 
 ```powershell
 Start-ADSyncSyncCycle -PolicyType Delta
@@ -98,32 +98,32 @@ En Intune configuré **Dispositivos → Inscripción → Windows → Inscripció
 - `MDM user scope`: **Algunos**, grupo `GS_Intune_Auto`.
 - `WIP user scope`: **Ninguno**.
 
-En Active Directory creé la GPO `GPO_Intune_AutoRoll`, vinculada a `OU=Equipo lugar 1`:
+En Active Directory se crea la GPO `GPO_Intune_AutoRoll`, vinculada a `OU=Equipo lugar 1`:
 
 **Configuración del equipo → Directivas → Plantillas administrativas → Componentes de Windows → MDM → Habilitar la inscripción automática de MDM mediante las credenciales predeterminadas de Microsoft Entra**.
 
-La habilité con **Credencial de usuario**. Para limitar la prueba, el grupo `GS_Intune_Equipos_Roll` contiene `E003$` y dispone de **Leer** y **Aplicar directiva de grupo**; **Usuarios autenticados** conserva únicamente **Leer**.
+Se habilita con **Credencial de usuario**. Para limitar la prueba, el grupo `GS_Intune_Equipos_Roll` contiene `E003$` y dispone de **Leer** y **Aplicar directiva de grupo**; **Usuarios autenticados** conserva únicamente **Leer**.
 
 ```cmd
 gpupdate /force
 gpresult /r /scope computer
 ```
 
-Se validó el filtrado de seguridad y la pertenencia del equipo al grupo piloto. Después comprobé la tarea de inscripción en `Microsoft\Windows\EnterpriseMgmt` y el dispositivo apareció administrado en Intune.
+Validación del filtrado de seguridad y la pertenencia del equipo al grupo piloto. Después de comprobar la tarea de inscripción en `Microsoft\Windows\EnterpriseMgmt` y el dispositivo aparece administrado en Intune.
 
 ## Cumplimiento de dispositivos
 
 #### 5. Directiva de cumplimiento
 
-Creé `COMP_Windows11_LECHUS` para Windows 10 y posteriores, asignada a `GS_Intune_Equipos_Roll`, sin filtros ni exclusiones, con versión mínima `10.0.22000.0`. E003 mostró compilación 22621.
+crear `COMP_Windows11_LECHUS` para Windows 10 y posteriores, asignada a `GS_Intune_Equipos_Roll`, sin filtros ni exclusiones, con versión mínima `10.0.22000.0`. E003 mostró compilación 22621.
 
-La directiva se asignó al equipo y se validó como **Conforme**. También quedó conforme la directiva predeterminada de cumplimiento.
+La directiva se asigna al equipo y se validó como **Conforme**. También quedó conforme la directiva predeterminada de cumplimiento.
 
 ## Despliegue de aplicaciones
 
 #### 6. Despliegue de aplicaciones
 
-**OpenVPN Connect:** lo añadí desde **Microsoft Store (nueva)** y lo asigné como **Requerido** al grupo piloto. Intune informó **Instalado** para E003. No se ha desplegado todavía el perfil VPN de pfSense.
+**OpenVPN Connect:** se añadeí desde **Microsoft Store (nueva)** y se asigna como **Requerido** al grupo piloto. Intune informa **Instalado** para E003.
 
 
 ## Comunicaciones y firewall
@@ -134,7 +134,7 @@ La directiva se asignó al equipo y se validó como **Conforme**. También qued�
 | E003 / red de clientes | Microsoft Store y distribución de contenido | Según endpoints oficiales | Instalación de aplicaciones del catálogo |
 | E003 / red de clientes | Controladores de dominio y DNS internos | Según reglas existentes de AD | Inicio de sesión, DNS y aplicación de GPO |
 
-No se creó una apertura indiscriminada de la VLAN de clientes hacia la de servidores. Los endpoints y puertos exactos de Microsoft deben validarse según el servicio y las reglas de pfSense existentes.
+No se crea una apertura indiscriminada de la VLAN de clientes hacia la de servidores. Los endpoints y puertos exactos de Microsoft deben validarse según el servicio y las reglas de pfSense existentes.
 
 ## Validación
 
