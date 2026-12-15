@@ -63,6 +63,7 @@ Todo el enrutamiento y el filtrado entre zonas lo hace pfSense con política de 
 | Registrar Grafana | Registrar la aplicacion Grafana en Entra ID | [11-Crear-grafana-entra-id.md](docs/11-Crear-grafana-entra-id.md) |
 | Instalar y configurar Grafana | Instalar y configurar OAuth grafana | [12-Instalar-configurar-grafana.md](docs/12-Instalar-configurar-grafana.md) |
 | Configurar paneles | Conifgurar datos en Grafana | [13-obtener-datos-grafana.md](docs/13-obtener-datos-grafana.md) |
+| Intune inicio | Configurar Intune | [14-inicio-intune.md](docs/14-inicio-intune.md) |
 
 ## Incidencias resueltas
 
