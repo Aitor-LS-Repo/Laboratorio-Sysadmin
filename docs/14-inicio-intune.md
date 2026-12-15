@@ -156,7 +156,6 @@ Sección reservada para documentar incidencias relevantes en futuras revisiones.
 - **Actualizaciones:** revisar cambios en licencias, conectores, versiones de Windows, políticas y aplicaciones distribuidas.
 - **Monitorización:** revisar en Intune la última sincronización, cumplimiento y estados de instalación; integración con Uptime Kuma no configurada para este servicio.
 - **Seguridad:** no publicar tokens, contraseñas ni certificados privados. Revisar la fecha de fin de evaluación de Entra ID P2 indicada en el portal: **15 de enero de 2027**.
-- **Pendientes:** validar VLC Win32, distribuir el perfil OpenVPN y ampliar el piloto. Autopilot Self-Deploying queda fuera del alcance implementado.
 
 ## Referencias
 
