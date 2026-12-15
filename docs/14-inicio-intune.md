@@ -143,8 +143,7 @@ No se creó una apertura indiscriminada de la VLAN de clientes hacia la de servi
 - En Intune, E003 aparece como dispositivo **corporativo** y **administrado por Intune**.
 - `COMP_Windows11_LECHUS` y la directiva predeterminada aparecen **Conforme**.
 - OpenVPN Connect aparece **Instalado** para E003.
-- **Prueba negativa pendiente:** validar el comportamiento de una asignación dirigida a un grupo sin E003, sin alterar las directivas operativas.
-
+  
 ## Problemas encontrados
 
 Sección reservada para documentar incidencias relevantes en futuras revisiones.
