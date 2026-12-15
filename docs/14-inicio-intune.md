@@ -125,7 +125,6 @@ La directiva se asignó al equipo y se validó como **Conforme**. También qued�
 
 **OpenVPN Connect:** lo añadí desde **Microsoft Store (nueva)** y lo asigné como **Requerido** al grupo piloto. Intune informó **Instalado** para E003. No se ha desplegado todavía el perfil VPN de pfSense.
 
-**VLC:** se preparó el paquete `vlc-3.0.24-win64.intunewin` a partir del instalador MSI para su futura distribución como aplicación Win32. La instalación final aún está pendiente de validación.
 
 ## Comunicaciones y firewall
 
