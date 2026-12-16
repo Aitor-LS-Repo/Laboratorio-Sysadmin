@@ -67,6 +67,8 @@ dsregcmd /status
 
 Resultado final: `DomainJoined: YES`, `AzureAdJoined: YES` y autenticación del dispositivo correcta.
 
+![Conf-hibr-4](../img/intune/06.png)
+
 #### 2. Sincronización del objeto E003
 
 El objeto E003 se encuentra en `OU=Equipo lugar 1`, incluida en la sincronización de Entra Connect. Para actualizar los objetos del directorio se utilizó:
