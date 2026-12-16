@@ -119,9 +119,6 @@ En Intune configuré **Dispositivos → Inscripción → Windows → Inscripció
 
 ![Conf-hibr-4](../img/intune/10.png)
 
---
-
-![Conf-hibr-4](../img/intune/11.png)
 
 En Active Directory se crea la GPO `GPO_Intune_AutoRoll`, vinculada a `OU=Equipo lugar 1`:
 
@@ -145,6 +142,8 @@ Validación del filtrado de seguridad y la pertenencia del equipo al grupo pilot
 crear `COMP_Windows11_LECHUS` para Windows 10 y posteriores, asignada a `GS_Intune_Equipos_Roll`, sin filtros ni exclusiones, con versión mínima `10.0.22000.0`. E003 mostró compilación 22621.
 
 La directiva se asigna al equipo y se validó como **Conforme**. También quedó conforme la directiva predeterminada de cumplimiento.
+
+![Conf-hibr-4](../img/intune/11.png)
 
 ## Despliegue de aplicaciones
 
@@ -170,6 +169,12 @@ No se crea una apertura indiscriminada de la VLAN de clientes hacia la de servid
 - En Intune, E003 aparece como dispositivo **corporativo** y **administrado por Intune**.
 - `COMP_Windows11_LECHUS` y la directiva predeterminada aparecen **Conforme**.
 - OpenVPN Connect aparece **Instalado** para E003.
+
+![Conf-hibr-4](../img/intune/13.png)
+
+---
+
+![Conf-hibr-4](../img/intune/14.png)
   
 ## Problemas encontrados
 
