@@ -117,6 +117,12 @@ En Intune configuré **Dispositivos → Inscripción → Windows → Inscripció
 - `MDM user scope`: **Algunos**, grupo `GS_Intune_Auto`.
 - `WIP user scope`: **Ninguno**.
 
+![Conf-hibr-4](../img/intune/10.png)
+
+--
+
+![Conf-hibr-4](../img/intune/11.png)
+
 En Active Directory se crea la GPO `GPO_Intune_AutoRoll`, vinculada a `OU=Equipo lugar 1`:
 
 **Configuración del equipo → Directivas → Plantillas administrativas → Componentes de Windows → MDM → Habilitar la inscripción automática de MDM mediante las credenciales predeterminadas de Microsoft Entra**.
@@ -127,6 +133,8 @@ Se habilita con **Credencial de usuario**. Para limitar la prueba, el grupo `GS_
 gpupdate /force
 gpresult /r /scope computer
 ```
+
+![Conf-hibr-4](../img/intune/09.png)
 
 Validación del filtrado de seguridad y la pertenencia del equipo al grupo piloto. Después de comprobar la tarea de inscripción en `Microsoft\Windows\EnterpriseMgmt` y el dispositivo aparece administrado en Intune.
 
