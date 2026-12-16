@@ -81,6 +81,8 @@ Start-ADSyncSyncCycle -PolicyType Initial
 
 Esperar a que `SyncCycleInProgress` pasase a `False` y comprobé de nuevo el registro híbrido.
 
+![Conf-hibr-5](../img/intune/08.png)
+
 #### 3. Corrección del UPN y obtención del PRT
 
 Para mantener una identidad coherente entre AD y Entra ID, se configura un sufijo UPN verificado para la cuenta piloto IT.
