@@ -90,6 +90,9 @@ Se añade el sufijo UPN alternativo en **Dominios y confianzas de Active Directo
 ```powershell
 Start-ADSyncSyncCycle -PolicyType Delta
 ```
+![Conf-hibr-4](../img/intune/01.png)
+---
+![Conf-hibr-4](../img/intune/02.png)
 
 Tras cerrar sesión y volver a iniciar sesión como IT, comprobé desde CMD sin elevar:
 
