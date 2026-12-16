@@ -105,6 +105,9 @@ dsregcmd /status
 
 Resultado: UPN coincidente y `AzureAdPrt: YES`.
 
+![Conf-hibr-4](../img/intune/08.png)
+
+
 ## Inscripción automática mediante GPO
 
 #### 4. Inscripción automática MDM
