@@ -67,7 +67,7 @@ dsregcmd /status
 
 Resultado final: `DomainJoined: YES`, `AzureAdJoined: YES` y autenticación del dispositivo correcta.
 
-![Conf-hibr-4](../img/intune/06.png)
+![Conf-hibr-5](../img/intune/07.png)
 
 #### 2. Sincronización del objeto E003
 
