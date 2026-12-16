@@ -51,16 +51,14 @@ El equipo mantiene la unión al dominio local y recibe administración MDM desde
 En Microsoft Entra Connect, se utiliza la **Configurar opciones de dispositivo → Configurar unión híbrida de Microsoft Entra ID**, seleccionar el bosque `lechus.priv` y configurar el SCP. La autenticación del entorno utiliza sincronización de hash de contraseñas (PHS).
 ##### 1.1 Configuración de la unión híbrida
 
-<img src="../img/intune/03.png" alt="Captura" width="300" />
-
 ![Conf-hibr-1](../img/intune/03.png)
-
+---
 ![Conf-hibr-2](../img/intune/04.png)
-
+---
 ![Conf-hibr-3](../img/intune/05.png)
-
+---
 ![Conf-hibr-4](../img/intune/06.png)
-
+---
 En E003 se comprueba:
 
 ```cmd
