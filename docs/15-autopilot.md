@@ -68,7 +68,7 @@ La finalidad es demostrar la automatización del aprovisionamiento de equipos y 
 
 A continuación se recogen **los pasos necesarios para reproducir el despliegue**, diferenciando lo ya realizado en LECHUS de la parte híbrida aún pendiente. La documentación se centra en la configuración y en las comprobaciones principales, sin desarrollar incidencias.
 
-### A. Despliegue Autopilot Cloud (realizado y probado)
+### Despliegue Autopilot Cloud (realizado y probado)
 
 #### 1. Preparar licencias y la inscripción automática
 
@@ -159,85 +159,6 @@ Device Name      : DESKTOP-VCEFU6Q
 ```
 
 7. Verificar en **Intune → Dispositivos → Windows** que el equipo aparece administrado y revisar las instalaciones en **Aplicaciones → Estado de instalación del dispositivo**. **Esta comprobación final y la instalación de OpenVPN siguen pendientes de confirmar**.
-
-### B. Despliegue Autopilot híbrido (en configuración)
-
-La segunda modalidad busca unir un nuevo equipo tanto al dominio `lechus.priv` como a Microsoft Entra ID. Es una prueba adicional de laboratorio; Microsoft recomienda priorizar la unión directa a Entra ID para dispositivos nuevos.
-
-#### 1. Preparar el conector de Active Directory
-
-1. En **Intune → Dispositivos → Inscripción → Windows → Conector de Intune para Active Directory**, descargar `ODJConnectorBootstrapper.exe`.
-2. En LECHUS se ejecutó el instalador en `DC01`, controlador de dominio. Para entornos estables se recomienda evaluar un servidor miembro independiente.
-3. Abrir el asistente de **Inscripción** e iniciar sesión con una cuenta autorizada (administrador global o de Intune, según indique el asistente).
-4. Confirmar en el portal que el conector figura **Activo** y comprobar su versión actualizada (6.2501.2000.5 o posterior).
-5. Configurar la identidad de servicio administrada y permisos mínimos para crear cuentas de equipo únicamente en la OU autorizada.
-
-**Estado real:** instalador ejecutado y pantalla de inscripción alcanzada; **registro correcto, identidad de servicio y permisos todavía no confirmados**.
-
-#### 2. Preparar la OU y la sincronización
-
-1. Definir una OU de destino para los equipos Autopilot híbridos dentro de `lechus.priv`.
-2. Comprobar que está incluida en el ámbito de sincronización de Microsoft Entra Connect.
-3. Delegar en la identidad del conector los permisos necesarios de creación y administración de objetos de equipo en esa OU.
-4. Comprobar que los equipos de la VLAN 20 pueden acceder a DNS y a los servicios de dominio necesarios en DC01 (VLAN 10).
-
-#### 3. Registrar el equipo y crear el grupo híbrido
-
-1. Registrar el hardware de un **equipo de prueba distinto** mediante CSV en Windows Autopilot.
-2. Crear `GS_Autopilot_Hybrid` como grupo de seguridad en Entra ID.
-3. Añadir el dispositivo de prueba al grupo.
-4. Mantener grupos separados para evitar asignar simultáneamente perfiles Cloud e híbridos al mismo dispositivo.
-
-#### 4. Crear el perfil Autopilot híbrido
-
-En **Intune → Dispositivos → Inscripción → Windows → Windows Autopilot → Perfiles de implementación → Crear perfil → PC Windows**:
-
-1. Crear un perfil `AUTOPILOT_HYBRID_LECHUS`.
-2. Elegir **Controlado por el usuario**.
-3. En el tipo de unión, seleccionar **Microsoft Entra híbrido**.
-4. Asignarlo exclusivamente a `GS_Autopilot_Hybrid`.
-5. Confirmar que el dispositivo muestra el perfil como **Asignado**.
-
-#### 5. Crear el perfil de unión al dominio
-
-En **Intune → Dispositivos → Configuración → Crear → Nueva directiva**:
-
-1. Plataforma: **Windows 10 y posteriores**.
-2. Tipo: **Plantillas → Unión a dominio**.
-3. Nombre sugerido: `DOMAIN_JOIN_LECHUS`.
-4. Dominio: `lechus.priv`.
-5. Indicar la OU de destino mediante su nombre distinguido (DN) real y configurar el prefijo del equipo.
-6. Asignar a `GS_Autopilot_Hybrid`.
-
-#### 6. Configurar ESP y aplicaciones híbridas
-
-1. Crear una ESP específica o reutilizar una compatible, asignada al grupo híbrido.
-2. Asignar únicamente aplicaciones y directivas que estén probadas para esta modalidad.
-3. Confirmar que el conector ODJ está activo antes de iniciar OOBE.
-
-#### 7. Validar el equipo híbrido
-
-1. Arrancar el equipo nuevo en OOBE, con Internet y acceso al controlador de dominio.
-2. Completar el proceso User-Driven con la cuenta autorizada.
-3. Comprobar la creación del objeto en la OU de Active Directory y su sincronización con Entra ID.
-4. En el equipo, ejecutar:
-
-```cmd
-dsregcmd /status
-gpresult /r /scope computer
-```
-
-Los valores esperados para la unión híbrida son:
-
-```text
-AzureAdJoined : YES
-DomainJoined  : YES
-```
-
-5. Confirmar que el equipo aparece administrado en Intune y que recibe las directivas y aplicaciones previstas.
-
-**Estado real:** todos los puntos de esta modalidad posteriores a la pantalla de inscripción del conector están **pendientes de implementación o validación**.
-
 
 ## Reglas de firewall necesarias
 
