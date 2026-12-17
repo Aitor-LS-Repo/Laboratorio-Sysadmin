@@ -266,23 +266,6 @@ Los destinos y reglas definitivos deben ajustarse a los requisitos oficiales de 
 | ESP sin errores | No confirmado: hubo un fallo de aplicación |
 | 7-Zip instalado y reportado por Intune | Pendiente de confirmar |
 
-### Validación de Autopilot híbrido
-
-Pendiente. El objetivo será comprobar que un nuevo equipo queda unido a `lechus.priv` y a Microsoft Entra ID, y que aparece administrado en Intune, sin repetir manualmente la unión al dominio.
-
-## Problemas encontrados
-
-Sección conservada para el seguimiento de incidencias. No se desarrolla aquí el diagnóstico, ya que este documento está orientado a presentar la arquitectura, las configuraciones y los resultados del laboratorio.
-
-## Mantenimiento
-
-- **Licencias:** revisar la vigencia de las evaluaciones de Intune y Entra ID Premium.
-- **Identidad:** mantener la sincronización entre Active Directory y Microsoft Entra ID.
-- **Conector ODJ:** comprobar su estado y versión desde Intune cuando finalice el registro; revisar periódicamente los permisos sobre la OU.
-- **Aplicaciones:** validar las instalaciones requeridas y sus reglas de detección antes de bloquear el acceso al escritorio con ESP.
-- **Equipos:** mantener identificadores de hardware únicos para futuras VM de Proxmox.
-- **Documentación:** registrar por separado los resultados definitivos de las pruebas Cloud e híbrida.
-
 ## Referencias
 
 - [Documentación de Windows Autopilot](https://learn.microsoft.com/es-es/autopilot/)
