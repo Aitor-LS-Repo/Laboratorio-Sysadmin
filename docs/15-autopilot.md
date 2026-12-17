@@ -134,7 +134,7 @@ En **Intune → Aplicaciones → Todas las aplicaciones → Aplicación → Prop
 1. Añadir `GS_Autopilot_Cloud` en **Requerido**.
 2. Revisar el contexto de instalación, el comando silencioso, los requisitos y la regla de detección.
 3. Guardar la asignación.
-4. En la prueba se asignó inicialmente VLC como Win32. Posteriormente se sustituyó por 7-Zip; **el estado de instalación final de 7-Zip aún no está confirmado**.
+4. En la prueba se asignó inicialmente VLC como Win32. Posteriormente se sustituyó por OpenVPN; **el estado de instalación final de OpenVPN aún no está confirmado**.
 
 #### 7. Iniciar OOBE y comprobar el despliegue
 
@@ -158,7 +158,7 @@ DomainJoined     : NO
 Device Name      : DESKTOP-VCEFU6Q
 ```
 
-7. Verificar en **Intune → Dispositivos → Windows** que el equipo aparece administrado y revisar las instalaciones en **Aplicaciones → Estado de instalación del dispositivo**. **Esta comprobación final y la instalación de 7-Zip siguen pendientes de confirmar**.
+7. Verificar en **Intune → Dispositivos → Windows** que el equipo aparece administrado y revisar las instalaciones en **Aplicaciones → Estado de instalación del dispositivo**. **Esta comprobación final y la instalación de OpenVPN siguen pendientes de confirmar**.
 
 ### B. Despliegue Autopilot híbrido (en configuración)
 
