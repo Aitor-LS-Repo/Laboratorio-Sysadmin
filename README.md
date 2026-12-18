@@ -78,8 +78,8 @@ Registro de problemas reales con su diagnóstico y solución: [incidencias](docs
 - [x] Reverse proxy con certificados de la CA interna
 - [x] Gestor contraseñas VaultWarden
 - [x] Sincronización con Entra ID
-- [ ] Backups automáticos con restauración comprobada
-- [ ] WSUS y MDT
+- [x] Intune. Configuración inicial y enrolar equipos
+- [x] Intune. Autopilot.
 - [ ] Automatización con Ansible
 
 
