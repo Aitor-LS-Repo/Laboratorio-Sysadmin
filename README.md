@@ -81,6 +81,7 @@ Registro de problemas reales con su diagnóstico y solución: [incidencias](docs
 - [x] Sincronización con Entra ID
 - [x] Intune. Configuración inicial y enrolar equipos
 - [x] Intune. Autopilot.
+- [x] Intune. Autopilot. Despliegue automático.
 - [ ] Automatización con Ansible
 
 
