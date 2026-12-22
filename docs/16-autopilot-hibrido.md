@@ -35,7 +35,7 @@ Microsoft Intune <-----------+
          |
          | Perfil híbrido + ESP + directiva de dominio
          v
-Intune Connector ODJ (DC01, VLAN 10)
+Intune Connector ODJ (DC01, VLAN 20)
          |
          v
 Active Directory: lechus.priv
