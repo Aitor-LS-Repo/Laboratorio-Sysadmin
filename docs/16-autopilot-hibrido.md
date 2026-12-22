@@ -1,7 +1,6 @@
 # Windows Autopilot: despliegue automatizado híbrido de equipos
 
-**Estado:** `Operativo | Despliegue híbrido validado`  
-**Última revisión:** 22/12/2026
+**Estado:** `Operativo | **Última revisión:** 22/12/2026
 
 ## Objetivo
 
