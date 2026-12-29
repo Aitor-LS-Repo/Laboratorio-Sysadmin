@@ -46,7 +46,7 @@ Problemas reales encontrados durante el montaje del laboratorio, con el formato 
 
 **Diagnóstico:** el fallo era en el bind inicial con la cuenta de servicio, antes de comprobar al usuario final. Se revisaron credenciales, formato del DN, conectividad entre VLANs y reglas de firewall.
 
-**Solución:** `<causa real y arreglo: contraseña, DN, regla de firewall, cambio a LDAPS...>`.
+**Solución:** Error a la hora de configurar el DN. Se comprueba toda la configuración y se vuelve a sincronizar.
 
 **Aprendizaje:** leer el log antes de tocar nada. Un mismo mensaje puede venir de credenciales, red o certificados, y conviene descartarlos por orden de probabilidad. La autenticación se prueba en **Diagnostics → Authentication** antes de configurar la VPN.
 
