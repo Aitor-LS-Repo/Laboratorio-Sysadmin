@@ -177,7 +177,4 @@ Los destinos y reglas definitivos deben ajustarse a los requisitos oficiales de 
 - [Página de estado de inscripción](https://learn.microsoft.com/es-es/autopilot/tutorial/user-driven/azure-ad-join-esp)
 - [Autopilot híbrido con Microsoft Entra ID](https://learn.microsoft.com/es-es/autopilot/tutorial/user-driven/hybrid-azure-ad-join-workflow)
 - [Instalación del conector Intune para Active Directory](https://learn.microsoft.com/es-es/autopilot/tutorial/user-driven/hybrid-azure-ad-join-intune-connector)
-- [Diagnóstico de la ESP](https://learn.microsoft.com/es-es/troubleshoot/mem/intune/device-enrollment/understand-troubleshoot-esp)ar a que termine el registro. En LECHUS se registró una VM QEMU con el número de serie `SMBIOS_STRING_INDEX_0`.
- 
-> Para próximas máquinas virtuales conviene definir identificadores SMBIOS únicos y evitar duplicidades.
- 
+- [Diagnóstico de la ESP](https://learn.microsoft.com/es-es/troubleshoot/mem/intune/device-enrollment/understand-troubleshoot-esp)
