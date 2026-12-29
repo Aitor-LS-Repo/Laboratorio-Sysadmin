@@ -76,3 +76,108 @@ En **Intune → Dispositivos → Inscripción → Windows → Windows Autopilot 
  
 > Para próximas máquinas virtuales conviene definir identificadores SMBIOS únicos y evitar duplicidades.
  
+#### 3. Crear el grupo de dispositivos
+ 
+1. En **Microsoft Entra → Grupos → Todos los grupos → Nuevo grupo**, crear un grupo de **Seguridad** llamado `GS_Autopilot_Cloud`.
+2. Seleccionar pertenencia **Asignada** para este piloto.
+3. Abrir **Miembros → Agregar miembros** e incorporar el objeto del dispositivo Autopilot importado.
+4. Verificar que el grupo contiene el equipo QEMU.
+ 
+#### 4. Crear el perfil de implementación
+ 
+En **Intune → Dispositivos → Inscripción → Windows → Windows Autopilot → Perfiles de implementación → Crear perfil → PC Windows**:
+ 
+| Parámetro | Valor en LECHUS |
+|---|---|
+| Nombre | `AUTOPILOT_CLOUD_LECHUS` |
+| Convertir todos los dispositivos de destino a Autopilot | No |
+| Modo de implementación | Controlado por el usuario (User-Driven) |
+| Tipo de unión | Microsoft Entra ID |
+| Tipo de cuenta | Estándar |
+| Términos y privacidad | Ocultar |
+| Aprovisionamiento previo | No |
+| Grupo incluido | `GS_Autopilot_Cloud` |
+ 
+Guardar el perfil y comprobar en **Windows Autopilot → Dispositivos** que el estado pasa a **Asignado**. No iniciar OOBE antes de confirmar esta asignación.
+ 
+#### 5. Crear la página de estado de inscripción (ESP)
+ 
+En **Intune → Dispositivos → Inscripción → Windows → Página de estado de inscripción → Crear**:
+ 
+1. Nombre: `ESP_AUTOPILOT_CLOUD_LECHUS`.
+2. Activar **Mostrar el progreso de la configuración de aplicaciones y perfiles**.
+3. Configurar un tiempo de espera de **60 minutos**, mensajes y recopilación de registros.
+4. Activar el bloqueo de uso hasta completar las aplicaciones y políticas obligatorias; seleccionar **Todas** las aplicaciones requeridas para el piloto.
+5. Asignar la ESP a `GS_Autopilot_Cloud` y crearla.
+ 
+La ESP debe configurarse con aplicaciones ya probadas, porque una aplicación requerida que no finalice correctamente puede impedir que el usuario llegue al escritorio.
+ 
+#### 6. Asignar las aplicaciones
+ 
+En **Intune → Aplicaciones → Todas las aplicaciones → Aplicación → Propiedades → Asignaciones**:
+ 
+1. Añadir `GS_Autopilot_Cloud` en **Requerido**.
+2. Revisar el contexto de instalación, el comando silencioso, los requisitos y la regla de detección.
+3. Guardar la asignación.
+4. En la prueba se asignó inicialmente VLC como Win32. Posteriormente se sustituyó por OpenVPN; **el estado de instalación final de OpenVPN aún no está confirmado**.
+ 
+#### 7. Iniciar OOBE y comprobar el despliegue
+ 
+1. Con el perfil **Asignado**, arrancar Windows 11 desde una instalación nueva o restablecida hasta la configuración inicial (OOBE).
+2. Seleccionar región y teclado si Windows los solicita.
+3. Comprobar conexión a Internet. En la VM de Proxmox fue necesario cargar controladores VirtIO desde la ISO de controladores: almacenamiento `vioscsi\w11\amd64` y red `NetKVM\w11\amd64`.
+4. Iniciar sesión con la cuenta `IT` de Microsoft Entra ID.
+5. Esperar a la ESP y revisar las fases de preparación del dispositivo, configuración del dispositivo y configuración de la cuenta.
+6. Tras acceder al escritorio, ejecutar en CMD **sin elevar**:
+ 
+```cmd
+dsregcmd /status
+```
+ 
+En LECHUS se obtuvo:
+ 
+```text
+AzureAdJoined    : YES
+EnterpriseJoined : NO
+DomainJoined     : NO
+Device Name      : DESKTOP-VCEFU6Q
+```
+ 
+7. Verificar en **Intune → Dispositivos → Windows** que el equipo aparece administrado y revisar las instalaciones en **Aplicaciones → Estado de instalación del dispositivo**. **Esta comprobación final y la instalación de OpenVPN siguen pendientes de confirmar**.
+ 
+## Reglas de firewall necesarias
+ 
+| Origen | Destino | Servicio | Motivo |
+|---|---|---|---|
+| VM de clientes, VLAN 20 | Servicios de Microsoft Autopilot, Entra ID e Intune | HTTPS y endpoints oficiales requeridos | Perfil, autenticación, inscripción y aplicaciones |
+ 
+Los destinos y reglas definitivos deben ajustarse a los requisitos oficiales de Microsoft y a las reglas existentes de pfSense. No se documentan aquí aperturas adicionales como ya realizadas.
+ 
+## Cómo compruebo que funciona
+ 
+### Validación de Autopilot Cloud
+ 
+| Comprobación | Resultado |
+|---|---|
+| Dispositivo QEMU importado en Autopilot | Confirmado |
+| Grupo `GS_Autopilot_Cloud` con el dispositivo | Confirmado |
+| Perfil `AUTOPILOT_CLOUD_LECHUS` asignado | Confirmado |
+| ESP presentada durante OOBE | Confirmado |
+| Inicio de sesión de `IT` y acceso al escritorio | Confirmado |
+| `AzureAdJoined: YES` | Confirmado |
+| `DomainJoined: NO` | Confirmado, esperado para Cloud |
+| ESP sin errores | No confirmado: hubo un fallo de aplicación |
+| 7-Zip instalado y reportado por Intune | Pendiente de confirmar |
+ 
+## Referencias
+ 
+- [Documentación de Windows Autopilot](https://learn.microsoft.com/es-es/autopilot/)
+- [Autopilot User-Driven con Microsoft Entra ID](https://learn.microsoft.com/es-es/autopilot/tutorial/user-driven/azure-ad-join-workflow)
+- [Registro manual de dispositivos Autopilot](https://learn.microsoft.com/es-es/autopilot/add-devices)
+- [Página de estado de inscripción](https://learn.microsoft.com/es-es/autopilot/tutorial/user-driven/azure-ad-join-esp)
+- [Autopilot híbrido con Microsoft Entra ID](https://learn.microsoft.com/es-es/autopilot/tutorial/user-driven/hybrid-azure-ad-join-workflow)
+- [Instalación del conector Intune para Active Directory](https://learn.microsoft.com/es-es/autopilot/tutorial/user-driven/hybrid-azure-ad-join-intune-connector)
+- [Diagnóstico de la ESP](https://learn.microsoft.com/es-es/troubleshoot/mem/intune/device-enrollment/understand-troubleshoot-esp)ar a que termine el registro. En LECHUS se registró una VM QEMU con el número de serie `SMBIOS_STRING_INDEX_0`.
+ 
+> Para próximas máquinas virtuales conviene definir identificadores SMBIOS únicos y evitar duplicidades.
+ 
