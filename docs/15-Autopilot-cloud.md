@@ -165,8 +165,8 @@ Los destinos y reglas definitivos deben ajustarse a los requisitos oficiales de 
 | Inicio de sesión de `IT` y acceso al escritorio | Confirmado |
 | `AzureAdJoined: YES` | Confirmado |
 | `DomainJoined: NO` | Confirmado, esperado para Cloud |
-| ESP sin errores | No confirmado: hubo un fallo de aplicación |
-| 7-Zip instalado y reportado por Intune | Pendiente de confirmar |
+| ESP sin errores | Confirmado |
+| OpenVPN instalado y reportado por Intune | Confirmado |
  
 ## Referencias
  
