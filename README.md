@@ -19,13 +19,12 @@ La plataforma integra servicios Microsoft y Linux en un entorno unificado con co
 - Protección de endpoints con BitLocker y LAPS
 - Gestión de almacenamiento con TrueNAS
 - Despliegue de servicios con Docker y Portainer
-- Monitorización con Uptime Kuma
 - Resolución de incidencias de infraestructura
 - Identidad híbrida: sincronización de Active Directory con Entra ID
 - Gestión de dispositivos con Intune y despliegue con Autopilot (cloud e híbrido)
 - Integración de aplicaciones con Entra ID mediante OAuth
 - Gestor de contraseñas corporativo con Vaultwarden
-- Monitorización con Uptime Kuma y Grafana (sustituye a "Monitorización con Uptime Kuma")
+- Monitorización con Uptime Kuma y Grafana
 
 
 ## Hardware y virtualización
