@@ -142,7 +142,7 @@ DomainJoined     : NO
 Device Name      : DESKTOP-VCEFU6Q
 ```
  
-7. Verificar en **Intune → Dispositivos → Windows** que el equipo aparece administrado y revisar las instalaciones en **Aplicaciones → Estado de instalación del dispositivo**. **Esta comprobación final y la instalación de OpenVPN siguen pendientes de confirmar**.
+7. Verificar en **Intune → Dispositivos → Windows** que el equipo aparece administrado y revisar las instalaciones en **Aplicaciones → Estado de instalación del dispositivo**.
  
 ## Reglas de firewall necesarias
  
