@@ -64,6 +64,7 @@ Todo el enrutamiento y el filtrado entre zonas lo hace pfSense con política de 
 | Instalar y configurar Grafana | Instalar y configurar OAuth grafana | [12-Instalar-configurar-grafana.md](docs/12-Instalar-configurar-grafana.md) |
 | Configurar paneles | Conifgurar datos en Grafana | [13-obtener-datos-grafana.md](docs/13-obtener-datos-grafana.md) |
 | Intune inicio | Configurar Intune | [14-inicio-intune.md](docs/14-inicio-intune.md) |
+| Despliegue a traves del cloud | Autopilot Cloud | [15-Autopilot-cloud.md](docs/15-Autopilot-cloud.md) |
 | Despliegue Hibrido | Despliegue Automático | [16-autopilot-hibrido.md](docs/16-autopilot-hibrido.md) |
 
 ## Incidencias resueltas
