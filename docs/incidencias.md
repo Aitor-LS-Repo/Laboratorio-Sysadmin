@@ -34,7 +34,7 @@ Problemas reales encontrados durante el montaje del laboratorio, con el formato 
 
 **Diagnóstico:** los permisos del grupo en la raíz eran solo de lectura y listado, y quedaba una entrada antigua con `Delete` / `Delete Children`. Es decir, los permisos estaban invertidos respecto a lo necesario.
 
-**Solución:** `<describe el ajuste: Write Data y Append Data donde hacían falta, retirar Delete y Delete Children>`.
+**Solución:** Al crear las carpetas personales hay que comprobar que las configuración de los permisos es la correcta.
 
 **Aprendizaje:** al endurecer permisos hay que revisar todas las entradas de la lista, no solo la que se acaba de tocar.
 
