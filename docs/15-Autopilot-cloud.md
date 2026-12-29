@@ -2,7 +2,6 @@
  
 **Estado:** `Autopilot Cloud operativo` | **Última revisión:** `29/12/2026`
  
-El escenario híbrido está documentado en [16-autopilot-hibrido](16-autopilot-hibrido.md).
  
 ## Objetivo
  
