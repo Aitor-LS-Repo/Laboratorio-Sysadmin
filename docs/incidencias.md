@@ -10,7 +10,7 @@ Problemas reales encontrados durante el montaje del laboratorio, con el formato 
 
 **Diagnóstico:** revisión de las ACL NFSv4 del dataset. El grupo tenía permisos que incluían `Delete` y `Delete Children` sobre el propio objeto raíz, no solo sobre su contenido.
 
-**Solución:** `<describe qué ACE modificaste: quitar Delete / Delete Children, o añadir una ACE Deny con Delete aplicada solo a "este objeto">`.
+**Solución:** Revisión de los permisos y regenerar las listas de acceso.
 
 **Aprendizaje:** en ACL NFSv4 hay que distinguir entre borrar el objeto y borrar sus hijos, y el orden de las entradas importa. Se prueba siempre con un usuario sin privilegios, no solo con el administrador.
 
