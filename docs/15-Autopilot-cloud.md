@@ -118,7 +118,7 @@ En **Intune → Aplicaciones → Todas las aplicaciones → Aplicación → Prop
 1. Añadir `GS_Autopilot_Cloud` en **Requerido**.
 2. Revisar el contexto de instalación, el comando silencioso, los requisitos y la regla de detección.
 3. Guardar la asignación.
-4. En la prueba se asignó inicialmente VLC como Win32. Posteriormente se sustituyó por OpenVPN; **el estado de instalación final de OpenVPN aún no está confirmado**.
+4. En la prueba se asignó inicialmente VLC como Win32. Posteriormente se sustituyó por OpenVPN.
  
 #### 7. Iniciar OOBE y comprobar el despliegue
  
@@ -127,7 +127,7 @@ En **Intune → Aplicaciones → Todas las aplicaciones → Aplicación → Prop
 3. Comprobar conexión a Internet. En la VM de Proxmox fue necesario cargar controladores VirtIO desde la ISO de controladores: almacenamiento `vioscsi\w11\amd64` y red `NetKVM\w11\amd64`.
 4. Iniciar sesión con la cuenta `IT` de Microsoft Entra ID.
 5. Esperar a la ESP y revisar las fases de preparación del dispositivo, configuración del dispositivo y configuración de la cuenta.
-6. Tras acceder al escritorio, ejecutar en CMD **sin elevar**:
+6. Tras acceder al escritorio, ejecutar en CMD.
  
 ```cmd
 dsregcmd /status
